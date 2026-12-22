@@ -678,6 +678,18 @@
       .hero-actions .btn{padding-inline:8px}
       .hero-actions .btn:last-child{grid-column:1/-1}
     }
+
+    #references{scroll-margin-top:72px}
+    .reference-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .reference-card{min-width:0;display:flex;flex-direction:column;padding:clamp(20px,2vw,28px)}
+    .reference-card h3{margin:0 0 6px;color:var(--text);font-family:Georgia,"Times New Roman",serif;font-size:23px;line-height:1.25}
+    .reference-role{font-size:14px;line-height:1.5;font-weight:700;color:var(--accent)}
+    .reference-card p{font-size:14px;margin:4px 0 20px;color:var(--text-muted)}
+    .reference-email{display:flex;align-items:center;gap:9px;min-width:0;margin-top:auto;padding-top:16px;border-top:1px solid var(--border);font-size:13.5px;font-weight:650;line-height:1.5;color:var(--accent-strong)}
+    .reference-email span{overflow-wrap:anywhere;min-width:0}
+    .reference-email svg{width:17px;height:17px;flex:none}
+    .reference-email:hover span,.reference-email:focus-visible span{text-decoration:underline;text-underline-offset:3px}
+    @media(max-width:960px){.reference-grid{grid-template-columns:minmax(0,1fr);gap:16px}.reference-card p{margin-bottom:14px}}
 </style>
 </head>
 <body>
@@ -876,18 +888,18 @@
 <ul><li>Requested pricing and equipment specifications from HVAC contractors. Sent roofing contractors requests for quotation (RFQs) with drawings and material requirements.</li><li>Compared the scope and fees of exterior lighting proposals for four residential projects and prepared a recommendation for the managing partner.</li><li>Built a Google Sheets bid tracker showing quoted prices, pending bids and follow-up dates.</li><li>Tracked revised plans and reports in Google Drive and followed up with architects and engineers on missing documents before project meetings.</li><li>Flagged outstanding supplier and consultant invoices for accounting review and payment.</li><li>Researched homeowner leads through Toronto’s Committee of Adjustment records. Tracked referral outreach, replies and follow-up dates in HubSpot.</li><li>Edited project footage and client testimonials for Instagram Reels and YouTube Shorts.</li></ul>
 </article>
 <article class="job-card reveal delay-1">
-<div class="job-node"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 10h18"></path></svg></div>
-<div class="job-date">April – October 2025</div>
-<h3>Administrative Assistant</h3>
-<div class="job-org">Provincial Governor’s Office, Davao Oriental</div>
-<ul><li>Maintained executive calendars, meeting invitations, routed correspondence, administrative records and office documents.</li><li>Coordinated written requests, status checks and follow-ups with internal offices and external stakeholders.</li></ul>
-</article>
-<article class="job-card reveal delay-2">
 <div class="job-node"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="13" rx="2" width="18" x="3" y="7"></rect><path d="M9 7V4h6v3M3 12h18"></path></svg></div>
 <div class="job-date">March – July 2025</div>
 <h3>Administrative &amp; Project Coordinator</h3>
 <div class="job-org">Provincial Youth Development Office, Davao Oriental</div>
 <ul><li>Coordinated programme schedules, stakeholder correspondence, meeting logistics and event-related administrative requests.</li><li>Prepared activity reports, documentation, shared records and follow-up lists to support project and office delivery.</li></ul>
+</article>
+<article class="job-card reveal delay-2">
+<div class="job-node"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 10h18"></path></svg></div>
+<div class="job-date">April – October 2025</div>
+<h3>Administrative Assistant</h3>
+<div class="job-org">Provincial Governor’s Office, Davao Oriental</div>
+<ul><li>Maintained executive calendars, meeting invitations, routed correspondence, administrative records and office documents.</li><li>Coordinated written requests, status checks and follow-ups with internal offices and external stakeholders.</li></ul>
 </article>
 <article class="job-card reveal delay-3">
 <div class="job-node"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 2h9l4 4v16H6z"></path><path d="M15 2v5h5M9 12h7M9 16h7"></path></svg></div>
@@ -1076,28 +1088,26 @@
 <div class="kicker">Professional references</div>
 <h2>People who can speak to my work.</h2>
 </div>
-<p>Professional references from the Provincial Capitol of Davao Oriental.</p>
+<p>References from Aria Build Corp. and the Provincial Capitol of Davao Oriental.</p>
 </div>
-<div class="tools-grid">
-<article class="panel leadership-panel reveal delay-1">
-<div class="leader-card">
-<h3>Restie Aguilon</h3>
-<div class="sub">PESO Manager &amp; Provincial Youth Development Officer</div>
-<p>Provincial Capitol, Mati City, Davao Oriental</p>
-<ul>
-<li><strong>Email:</strong> <a href="mailto:aguilonrestie@gmail.com">aguilonrestie@gmail.com</a></li>
-</ul>
-</div>
+<div class="reference-grid">
+<article class="panel reference-card reveal delay-1">
+<h3>Behzad Ayon</h3>
+<div class="reference-role">Managing Partner</div>
+<p>Aria Build Corp., Toronto, Canada</p>
+<a class="reference-email" href="mailto:behzad@ariabuild.ca" aria-label="Email Behzad Ayon at behzad@ariabuild.ca"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg><span>behzad@ariabuild.ca</span></a>
 </article>
-<article class="panel leadership-panel reveal delay-2">
-<div class="leader-card">
+<article class="panel reference-card reveal delay-2">
+<h3>Restie Aguilon</h3>
+<div class="reference-role">PESO Manager &amp; Provincial Youth Development Officer</div>
+<p>Provincial Capitol, Mati City, Davao Oriental</p>
+<a class="reference-email" href="mailto:aguilonrestie@gmail.com" aria-label="Email Restie Aguilon at aguilonrestie@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg><span>aguilonrestie@gmail.com</span></a>
+</article>
+<article class="panel reference-card reveal delay-3">
 <h3>Everindo Esver</h3>
-<div class="sub">Former Chief of Staff, Provincial Governor’s Office</div>
+<div class="reference-role">Former Chief of Staff, Provincial Governor’s Office</div>
 <p>Provincial Capitol, Davao Oriental</p>
-<ul>
-<li><strong>Email:</strong> <a href="mailto:everindoesver677@gmail.com">everindoesver677@gmail.com</a></li>
-</ul>
-</div>
+<a class="reference-email" href="mailto:everindoesver677@gmail.com" aria-label="Email Everindo Esver at everindoesver677@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg><span>everindoesver677@gmail.com</span></a>
 </article>
 </div>
 </div>
