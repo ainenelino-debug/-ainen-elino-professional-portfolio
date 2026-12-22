@@ -690,6 +690,108 @@
     .reference-email svg{width:17px;height:17px;flex:none}
     .reference-email:hover span,.reference-email:focus-visible span{text-decoration:underline;text-underline-offset:3px}
     @media(max-width:960px){.reference-grid{grid-template-columns:minmax(0,1fr);gap:16px}.reference-card p{margin-bottom:14px}}
+/* Interactive work samples */
+#tools {padding-bottom:34px}
+#work-samples {padding-top:32px;scroll-margin-top:80px;--ws-flag:#87560f;--ws-urgent:#9c4026}
+html[data-theme="dark"] #work-samples {--ws-flag:#ecc680;--ws-urgent:#ffb79b}
+#work-samples .section-heading {align-items:center}
+#work-samples h2 {max-width:620px}
+.ws-intro {flex:0 1 440px;font-size:15px}
+.ws-file,.ws-open {display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:740;line-height:1.4;font-size:14px}
+.ws-file {margin-top:15px;border-radius:11px;background:var(--accent-strong);color:var(--surface);padding:12px 17px}
+.ws-file:hover {background:var(--accent)}
+.ws-file svg {width:18px;height:18px}
+.ws-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.ws-tile {display:flex;flex-direction:column;position:relative;padding:23px 20px 19px;border-radius:20px;min-width:0}
+.ws-tile:hover,.ws-tile:focus-within {border-color:var(--accent)}
+.ws-label {font-size:11px;letter-spacing:.095em;line-height:1.4;font-weight:800;color:var(--accent);text-transform:uppercase}
+.ws-tile h3 {margin:9px 0 16px;font-size:clamp(17px,1.5vw,19px);line-height:1.25;letter-spacing:-.026em;text-wrap:balance}
+.ws-tile p {color:var(--text-muted);font-size:14px;margin:15px 0;line-height:1.55}
+.ws-peek {background:var(--surface-soft);padding:3px 13px;border-radius:12px;font-size:13px;font-variant-numeric:tabular-nums;border:1px solid var(--border)}
+.ws-peek>div {display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:38px;line-height:1.35;padding:7px 0}
+.ws-peek>div+div {border-top:1px solid var(--border)}
+.ws-peek>div:first-child {min-height:31px;color:var(--text-muted);font-size:11.5px}
+.ws-peek b {font-size:12.5px;text-align:right}
+.ws-good,.ws-open {color:var(--accent-strong)}
+.ws-flag {color:var(--ws-flag)}
+.ws-urgent {color:var(--ws-urgent)}
+.ws-open {align-self:flex-start;margin-top:auto;background:transparent;padding:6px 0;border:none;cursor:pointer}
+.ws-open::after {content:"";position:absolute;inset:0;border-radius:20px}
+.ws-open svg {transition:transform .2s;width:17px;height:17px}
+.ws-tile:hover .ws-open svg {transform:translateX(4px)}
+.ws-box {width:min(1100px,94vw);max-width:none;max-height:90vh;max-height:90dvh;margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:22px;box-shadow:0 26px 90px #05160f55}
+.ws-box::backdrop {background:rgba(3,16,10,.69);backdrop-filter:blur(4px)}
+html:has(.ws-box[open]) {overflow:hidden}
+.ws-header {position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:21px 26px 17px;border-bottom:1px solid var(--border);background:var(--surface)}
+.ws-header h3 {font:700 clamp(22px,3.3vw,32px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:5px 0 0}
+.ws-close {flex:0 0 42px;display:grid;place-items:center;width:42px;height:42px;cursor:pointer;color:var(--text);font-size:20px;border:1px solid var(--border);background:var(--surface-soft);border-radius:50%}
+.ws-body {padding:19px 26px 26px;line-height:1.52;font-size:14px}
+.ws-body p {margin:0;color:var(--text-muted);max-width:95ch}
+.ws-options {display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.ws-options button {background:var(--surface-raised);color:var(--text);border:1px solid var(--border);border-radius:30px;padding:9px 15px;cursor:pointer;font-size:13px;font-weight:650}
+.ws-options button:hover,.ws-close:hover {border-color:var(--accent)}
+.ws-options button[aria-pressed="true"] {background:var(--accent-strong);border-color:var(--accent-strong);color:var(--surface)}
+.ws-count {margin-left:auto;font-size:13px;color:var(--text-muted)}
+.ws-data {width:100%;border-spacing:0;font-size:13px;line-height:1.42;text-align:left;font-variant-numeric:tabular-nums}
+.ws-data th {font-weight:750;padding:11px 10px;background:var(--surface-soft);color:var(--accent-strong)}
+.ws-data th:first-child {border-radius:10px 0 0 10px}
+.ws-data th:last-child {border-radius:0 10px 10px 0}
+.ws-data td {padding:12px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+.ws-data small {display:block;margin-top:3px;font-size:12.5px;color:var(--text-muted);font-weight:450}
+.ws-data td:first-child {width:20%}
+.ws-data td:last-child {width:27%}
+#ws-directory .ws-data td:nth-child(3) {width:25%}
+#ws-leads .ws-data td:nth-child(2) {width:20%}
+#ws-bids .ws-data td:last-child {width:17%}
+#ws-bids .ws-data tr[data-best="true"] td {background:var(--accent-soft)}
+#ws-bids .ws-data td:nth-child(n+2):nth-child(-n+4),#ws-bids .ws-data th:nth-child(n+2):nth-child(-n+4) {text-align:right}
+.ws-note {margin-top:18px;padding:14px 18px;border-left:3px solid var(--premium-gold);border-radius:0 11px 11px 0;background:var(--surface-soft)}
+.ws-note b {display:block;color:var(--accent-strong);margin-bottom:4px}
+.ws-note p {color:var(--text);max-width:none}
+.ws-body .ws-help {margin-top:11px;font-size:13px}
+#ws-bids .ws-note {margin:0 0 16px}
+.ws-box [hidden] {display:none!important}
+@media (min-width:761px) and (max-width:1120px) {
+ .nav {gap:15px}.site-nav {gap:14px;font-size:13px}.nav-cta {display:none}
+}
+@media (min-width:761px) and (max-width:860px) {
+ .nav {gap:12px}.site-nav {gap:12px;font-size:12.5px}.nav .brand-name {display:none}
+}
+@media (max-width:1060px) {
+ .ws-tile {padding:18px 14px}.ws-peek {padding:2px 10px;font-size:12.5px}
+ .ws-tile h3 {min-height:2.5em}.ws-peek b {font-size:12px}
+}
+@media (max-width:930px) {
+ .ws-grid {grid-template-columns:1fr}
+ .ws-tile {display:grid;grid-template-columns:1fr 1fr;column-gap:24px;padding:21px}
+ .ws-tile h3 {min-height:0;margin-bottom:0}
+ .ws-tile p {margin:7px 0}
+ .ws-open {justify-self:start}.ws-peek {grid-column:2;grid-row:1/5;align-self:center;font-size:13px}
+ .ws-intro {flex-basis:50%}
+}
+@media (max-width:820px) {
+ .ws-header {padding:18px}.ws-body {padding:16px}
+ .ws-count {width:100%}
+ .ws-data,.ws-data tbody {display:block}
+ .ws-data thead {position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ .ws-data tbody tr {display:block;border:1px solid var(--border);margin:10px 0;border-radius:12px;overflow:hidden}
+ #work-samples .ws-data tbody td {display:grid;grid-template-columns:30% 1fr;gap:9px;padding:9px 12px;width:auto;text-align:left;overflow-wrap:anywhere}
+ .ws-data td::before {content:attr(data-field);font-size:12px;font-weight:650;color:var(--text-muted)}
+ .ws-data td:first-child {background:var(--surface-soft)}
+ .ws-data td:last-child {border:0}
+}
+@media (max-width:760px) {
+ .site-nav.open {max-height:calc(100dvh - 90px);overflow:auto}
+ #tools {padding-bottom:16px}
+}
+@media (max-width:640px) {
+ .ws-tile {display:flex;padding:19px}.ws-tile h3 {margin-bottom:14px;font-size:18px}
+ .ws-peek {align-self:stretch}.ws-tile p {margin:14px 0 9px}
+ .ws-box {width:96vw;max-height:94dvh;border-radius:17px}.ws-header {padding:14px}.ws-header .ws-label {font-size:10px}
+ .ws-body {padding:14px}.ws-options button {font-size:12px;padding:9px 12px}
+ .ws-note {padding:12px}.ws-file {font-size:13px}
+}
+
 </style>
 </head>
 <body>
@@ -708,6 +810,7 @@
 <a href="#services">Support</a>
 <a href="#experience">Experience</a>
 <a href="#tools">Tools</a>
+<a href="#work-samples">Samples</a>
 <a href="#credentials">Credentials</a>
 <a href="#contact">Contact</a>
 </nav>
@@ -963,52 +1066,109 @@
 <p>I organise shared files, consultant records, meeting schedules and project action lists so information is easier to find and review.</p>
 </div></article>
 </div>
-<div class="proof-section">
-<div class="section-heading reveal">
-<div>
-<div class="kicker">Workflow examples</div>
-<h2>Sample workflows from construction operations.</h2>
 </div>
-<p>Illustrative examples based on the types of work supported, without revealing client contacts, confidential drawings or pricing.</p>
+</section>
+<section id="work-samples" class="section" aria-labelledby="ws-heading">
+<div class="container">
+<div class="section-heading">
+<div><div class="kicker">Work samples</div><h2 id="ws-heading">Construction operations in practice.</h2></div>
+<div class="ws-intro"><p>Explore how I track trade quotes, plan follow-ups and compare bids. I’ve used fictional projects, contacts and prices to protect client information.</p>
+<a class="ws-file" href="./Ainen_Elino_Construction_Work_Samples.xlsx" download="Ainen_Elino_Construction_Work_Samples.xlsx"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Download Excel workbook</a></div>
 </div>
-<div class="proof-grid">
-<article class="panel proof-card reveal delay-1">
-<div class="proof-top"><span class="proof-label">Consultant &amp; trade sourcing</span><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 10h18"></path></svg></div>
-<div class="proof-demo calendar-mini">
-<span class="cal-cell"></span><span class="cal-cell active"></span><span class="cal-cell"></span><span class="cal-cell gold"></span><span class="cal-cell"></span>
-<span class="cal-cell gold"></span><span class="cal-cell"></span><span class="cal-cell active"></span><span class="cal-cell"></span><span class="cal-cell"></span>
-<span class="cal-cell"></span><span class="cal-cell active"></span><span class="cal-cell"></span><span class="cal-cell"></span><span class="cal-cell gold"></span>
-<span class="cal-cell"></span><span class="cal-cell"></span><span class="cal-cell gold"></span><span class="cal-cell active"></span><span class="cal-cell"></span>
-</div>
+<div class="ws-grid">
+<article class="panel ws-tile">
+<div class="ws-label">Consultant &amp; trade sourcing</div>
 <h3>Vendor &amp; consultant directory</h3>
-<p>Capture company details, specialties, invitations, responses and next steps for future bidding.</p>
+<div class="ws-peek"><div><span>Company</span><span>Response</span></div><div><span>Greyfin Roofing</span><b class="ws-good">Quoted</b></div><div><span>Wrenlight Studio</span><b class="ws-flag">Clarify scope</b></div><div><span>Bayleaf Roofing</span><b class="ws-flag">Awaiting quote</b></div></div>
+<p>Two proposals need clarification. See what I’d ask about lighting studies and HVAC equipment before comparing fees.</p>
+<button class="ws-open" type="button" aria-haspopup="dialog" aria-controls="ws-directory">View directory <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
 </article>
-<article class="panel proof-card reveal delay-2">
-<div class="proof-top"><span class="proof-label">Lead generation &amp; CRM</span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></svg></div>
-<div class="proof-demo">
-<div class="tracker-row"><span></span><span class="done"></span><span></span></div>
-<div class="tracker-row"><span></span><span class="wait"></span><span></span></div>
-<div class="tracker-row"><span></span><span class="done"></span><span></span></div>
-<div class="tracker-row"><span></span><span class="wait"></span><span></span></div>
-<div class="tracker-row"><span></span><span class="done"></span><span></span></div>
-</div>
+<article class="panel ws-tile">
+<div class="ws-label">Lead generation &amp; CRM</div>
 <h3>COA &amp; referral lead pipeline</h3>
-<p>Track opportunity source, outreach status, replies, follow-up dates and assigned next actions.</p>
+<div class="ws-peek"><div><span>Opportunity</span><span>Oct 20 review</span></div><div><span>Willow extension</span><b class="ws-urgent">Overdue</b></div><div><span>Maple addition</span><b class="ws-flag">Due today</b></div><div><span>Elmwood renovation</span><b class="ws-good">Scheduled</b></div></div>
+<p>Three follow-ups are due. See how I check for replies, duplicates and opt-outs before contacting anyone.</p>
+<button class="ws-open" type="button" aria-haspopup="dialog" aria-controls="ws-leads">Review leads <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
 </article>
-<article class="panel proof-card reveal delay-3">
-<div class="proof-top"><span class="proof-label">Quotations &amp; tenders</span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 2h9l4 4v16H6z"></path><path d="M15 2v5h5M9 12h7M9 16h7"></path></svg></div>
-<div class="proof-demo">
-<div class="brief-line dark w45"></div>
-<div class="brief-line"></div><div class="brief-line w70"></div>
-<div class="brief-line"></div><div class="brief-line w45"></div>
-<div class="brief-line dark w70"></div>
-<div class="brief-line"></div><div class="brief-line w70"></div>
-</div>
+<article class="panel ws-tile">
+<div class="ws-label">Quotations &amp; tenders</div>
 <h3>RFQ and bid comparison log</h3>
-<p>Organise issued packages, quote deadlines, pricing received, clarifications and award status.</p>
+<div class="ws-peek"><div><span>Roofing bid</span><span>Full scope · CAD</span></div><div><span>Alderpeak Roofing</span><b class="">$19,700</b></div><div><span>Greyfin Roofing</span><b class="ws-good">$19,150</b></div><div><span>Windrow Roofing</span><b class="">$19,100</b></div></div>
+<p>The lowest bid starts two weeks late. Change the installation date to see which quote fits the schedule.</p>
+<button class="ws-open" type="button" aria-haspopup="dialog" aria-controls="ws-bids">Compare bids <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
 </article>
 </div>
+<dialog id="ws-directory" class="ws-box" aria-labelledby="ws-directory-title" aria-describedby="ws-directory-intro">
+<div class="ws-header">
+<div><div class="ws-label">Fictional sample · Oct 20, 2026</div><h3 id="ws-directory-title">Vendor &amp; consultant directory</h3></div>
+<button type="button" class="ws-close" aria-label="Close sample"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
 </div>
+<div class="ws-body">
+<p id="ws-directory-intro">I log each invitation and check the latest reply before sending a reminder. When a price leaves out part of the scope, I ask for written confirmation in the original thread.</p>
+<div class="ws-options" role="group" aria-label="Filter companies"><button type="button" data-filter="all" aria-pressed="true">All companies</button><button type="button" data-filter="scope" aria-pressed="false">Clarify scope</button><button type="button" data-filter="due" aria-pressed="false">Due or overdue</button><button type="button" data-filter="roofing" aria-pressed="false">Roofing</button><span class="ws-count" role="status"></span></div>
+
+<table class="ws-data" aria-label="Vendor invitations, replies and next steps">
+<thead><tr><th scope="col">Company</th><th scope="col">Project</th><th scope="col">Response</th><th scope="col">Next action</th><th scope="col">Review by</th></tr></thead>
+<tbody>
+<tr data-groups="all due roofing"><td data-field="Company"><div><b class="">Alderpeak Roofing</b><small>Roofing</small></div></td><td data-field="Project"><div>Juniper House<small>Invited Oct 7</small></div></td><td data-field="Response"><div><b class="ws-good">Quoted</b><small>Confirmed flashing and disposal as extras.</small></div></td><td data-field="Next action"><div>Keep both add-ons in the bid comparison.</div></td><td data-field="Review by"><div><b class="">Oct 20</b></div></td></tr>
+<tr data-groups="all roofing"><td data-field="Company"><div><b class="">Greyfin Roofing</b><small>Roofing</small></div></td><td data-field="Project"><div>Juniper House<small>Invited Oct 7</small></div></td><td data-field="Response"><div><b class="ws-good">Quoted</b><small>Confirmed full scope and a Nov 16 crew.</small></div></td><td data-field="Next action"><div>Verify the insurance certificate before award.</div></td><td data-field="Review by"><div><b class="">Oct 21</b></div></td></tr>
+<tr data-groups="all due roofing"><td data-field="Company"><div><b class="">Windrow Roofing</b><small>Roofing</small></div></td><td data-field="Project"><div>Juniper House<small>Invited Oct 7</small></div></td><td data-field="Response"><div><b class="ws-good">Quoted</b><small>First opening is Nov 30.</small></div></td><td data-field="Next action"><div>Ask the site lead if a later start is possible.</div></td><td data-field="Review by"><div><b class="">Oct 20</b></div></td></tr>
+<tr data-groups="all roofing"><td data-field="Company"><div><b class="">Bayleaf Roofing</b><small>Roofing</small></div></td><td data-field="Project"><div>Juniper House<small>Invited Oct 7</small></div></td><td data-field="Response"><div><b class="ws-flag">Awaiting quote</b><small>Estimator confirmed receipt. Pricing due Oct 21.</small></div></td><td data-field="Next action"><div>Check both inboxes before following up.</div></td><td data-field="Review by"><div><b class="">Oct 21</b></div></td></tr>
+<tr data-groups="all scope due"><td data-field="Company"><div><b class="">Wrenlight Studio</b><small>Lighting</small></div></td><td data-field="Project"><div>Birch Mews<small>Invited Oct 13</small></div></td><td data-field="Response"><div><b class="ws-flag">Clarify scope</b><small>Exterior layout included. Photometrics unclear.</small></div></td><td data-field="Next action"><div>Confirm if the fee includes a photometric study.</div></td><td data-field="Review by"><div><b class="">Oct 20</b></div></td></tr>
+<tr data-groups="all scope due"><td data-field="Company"><div><b class="">Fernmill Mechanical</b><small>HVAC</small></div></td><td data-field="Project"><div>Birch Mews<small>Invited Oct 14</small></div></td><td data-field="Response"><div><b class="ws-flag">Clarify scope</b><small>Equipment price received without model numbers.</small></div></td><td data-field="Next action"><div>Request the equipment schedule and lead time.</div></td><td data-field="Review by"><div><b class="ws-urgent">Oct 19</b></div></td></tr>
+<tr data-groups="all due"><td data-field="Company"><div><b class="">Elmstep Civil</b><small>Civil design</small></div></td><td data-field="Project"><div>Cedar Lane<small>Invited Oct 16</small></div></td><td data-field="Response"><div><b class="ws-flag">Awaiting quote</b><small>Engineer requested the latest survey.</small></div></td><td data-field="Next action"><div>Send the approved survey and confirm receipt.</div></td><td data-field="Review by"><div><b class="">Oct 20</b></div></td></tr>
+<tr data-groups="all"><td data-field="Company"><div><b class="">Ridgequill Structures</b><small>Structural</small></div></td><td data-field="Project"><div>Cedar Lane<small>Invited Oct 12</small></div></td><td data-field="Response"><div><b class="ws-good">Declined</b><small>No capacity for the requested review dates.</small></div></td><td data-field="Next action"><div>Keep on file for a later project.</div></td><td data-field="Review by"><div><b class="">—</b></div></td></tr>
+</tbody></table>
+<div class="ws-note"><b>My follow-up to Wrenlight Studio</b><p>Hi Wrenlight team, does your layout fee include a photometric study? If it is separate, please send the fee and turnaround time.</p></div>
+</div>
+</dialog>
+<dialog id="ws-leads" class="ws-box" aria-labelledby="ws-leads-title" aria-describedby="ws-leads-intro">
+<div class="ws-header">
+<div><div class="ws-label">Fictional sample · Oct 20, 2026</div><h3 id="ws-leads-title">COA &amp; referral lead pipeline</h3></div>
+<button type="button" class="ws-close" aria-label="Close sample"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+</div>
+<div class="ws-body">
+<p id="ws-leads-intro">I review Committee of Adjustment (COA) leads and referrals in the CRM. For approved contacts who haven’t replied, I check back after five calendar days. An agreed follow-up date takes priority.</p>
+<div class="ws-options" role="group" aria-label="Filter leads"><button type="button" data-filter="all" aria-pressed="true">All leads</button><button type="button" data-filter="due" aria-pressed="false">Due or overdue</button><button type="button" data-filter="coa" aria-pressed="false">COA</button><button type="button" data-filter="referral" aria-pressed="false">Referrals</button><button type="button" data-filter="hold" aria-pressed="false">Outreach on hold</button><span class="ws-count" role="status"></span></div>
+
+<table class="ws-data" aria-label="Lead source, outreach approval and follow-up schedule">
+<thead><tr><th scope="col">Opportunity</th><th scope="col">CRM stage</th><th scope="col">Contact check</th><th scope="col">Next review</th><th scope="col">Next action</th></tr></thead>
+<tbody>
+<tr data-groups="all coa due"><td data-field="Opportunity"><div><b class="">Maple addition</b><small>COA · L-01</small></div></td><td data-field="CRM stage"><div>No reply<small>Last contact Oct 15</small></div></td><td data-field="Contact check"><div>Approved<small>Plans under review.</small></div></td><td data-field="Next review"><div><b class="ws-flag">Due today</b><small>Oct 20</small></div></td><td data-field="Next action"><div>Check the original thread before following up.<small>Coordinator</small></div></td></tr>
+<tr data-groups="all referral due"><td data-field="Opportunity"><div><b class="">Fieldstone rebuild</b><small>Architect · L-02</small></div></td><td data-field="CRM stage"><div>Replied<small>Last contact Oct 19</small></div></td><td data-field="Contact check"><div>Approved<small>Architect asked for an introduction.</small></div></td><td data-field="Next review"><div><b class="ws-flag">Due today</b><small>Oct 20 · agreed</small></div></td><td data-field="Next action"><div>Confirm availability for a scope review.<small>Project lead</small></div></td></tr>
+<tr data-groups="all coa due"><td data-field="Opportunity"><div><b class="">Willow extension</b><small>COA · L-03</small></div></td><td data-field="CRM stage"><div>No reply<small>Last contact Oct 14</small></div></td><td data-field="Contact check"><div>Approved<small>No response recorded.</small></div></td><td data-field="Next review"><div><b class="ws-urgent">Overdue</b><small>Oct 19</small></div></td><td data-field="Next action"><div>Check both inboxes, then reply in the same thread.<small>Coordinator</small></div></td></tr>
+<tr data-groups="all referral"><td data-field="Opportunity"><div><b class="">Elmwood renovation</b><small>Designer · L-04</small></div></td><td data-field="CRM stage"><div>Meeting booked<small>Last contact Oct 16</small></div></td><td data-field="Contact check"><div>Approved<small>Designer confirmed the meeting.</small></div></td><td data-field="Next review"><div><b class="ws-good">Scheduled</b><small>Oct 22 · agreed</small></div></td><td data-field="Next action"><div>Send the agenda and confirm attendees.<small>Project lead</small></div></td></tr>
+<tr data-groups="all coa hold"><td data-field="Opportunity"><div><b class="">Brookside infill</b><small>COA · L-05</small></div></td><td data-field="CRM stage"><div>Research<small>No outreach</small></div></td><td data-field="Contact check"><div>Review<small>Applicant may be an agent.</small></div></td><td data-field="Next review"><div><b class="ws-flag">Check first</b></div></td><td data-field="Next action"><div>Verify the contact and request outreach approval.<small>Coordinator</small></div></td></tr>
+<tr data-groups="all referral"><td data-field="Opportunity"><div><b class="">Oak Hill rebuild</b><small>Realtor · L-06</small></div></td><td data-field="CRM stage"><div>No reply<small>Last contact Oct 16</small></div></td><td data-field="Contact check"><div>Approved<small>Referral partner made an introduction.</small></div></td><td data-field="Next review"><div><b class="ws-good">Scheduled</b><small>Oct 21</small></div></td><td data-field="Next action"><div>Wait until the five-day follow-up date.<small>Coordinator</small></div></td></tr>
+<tr data-groups="all coa hold"><td data-field="Opportunity"><div><b class="">Meadow addition</b><small>COA · L-07</small></div></td><td data-field="CRM stage"><div>Closed<small>Last contact Oct 13</small></div></td><td data-field="Contact check"><div>Opted out<small>Owner declined further messages.</small></div></td><td data-field="Next review"><div><b class="ws-urgent">Do not contact</b></div></td><td data-field="Next action"><div>Keep the opt-out in the CRM. No further contact.<small>Coordinator</small></div></td></tr>
+<tr data-groups="all referral hold"><td data-field="Opportunity"><div><b class="">Parkside remodel</b><small>Architect · L-08</small></div></td><td data-field="CRM stage"><div>Research<small>No outreach</small></div></td><td data-field="Contact check"><div>Duplicate<small>A second source listed the same project.</small></div></td><td data-field="Next review"><div><b class="ws-flag">Merge</b></div></td><td data-field="Next action"><div>Merge the notes into the existing CRM record.<small>Coordinator</small></div></td></tr>
+</tbody></table>
+<div class="ws-note"><b>How I handle a possible duplicate</b><p>I check the CRM and both inboxes for previous conversations. For Parkside, I’d merge the second record into the existing one and keep the original email thread.</p></div>
+</div>
+</dialog>
+<dialog id="ws-bids" class="ws-box" aria-labelledby="ws-bids-title" aria-describedby="ws-bids-intro">
+<div class="ws-header">
+<div><div class="ws-label">Fictional sample · Oct 20, 2026</div><h3 id="ws-bids-title">Juniper House roofing bids</h3></div>
+<button type="button" class="ws-close" aria-label="Close sample"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+</div>
+<div class="ws-body">
+<p id="ws-bids-intro">I issued the sample request for quotation (RFQ 07) on October 7 for architectural shingles, labour, flashing and waste removal. Quotes are due October 21. All amounts are in Canadian dollars before tax.</p>
+<div class="ws-options" role="group" aria-label="Target installation date"><strong>Target start</strong><button type="button" data-start="2026-11-16" aria-pressed="true">Nov 16</button><button type="button" data-start="2026-11-30" aria-pressed="false">Nov 30</button><span class="ws-count" role="status"></span></div>
+<div aria-live="polite" aria-atomic="true">
+<div data-scenario="2026-11-16"><div class="ws-note"><b>Greyfin Roofing · $19,150 for a November 16 start</b><p>Alderpeak’s $18,400 quote leaves out $850 for flashing and $450 for disposal. With those items included, Greyfin costs $550 less and can start on time.</p></div></div>
+<div data-scenario="2026-11-30" hidden><div class="ws-note"><b>Windrow Roofing · $19,100 for a November 30 start</b><p>Windrow’s $18,750 base price plus $350 for disposal comes to $50 less than Greyfin’s quote. I’d check whether that saving justifies a two-week delay.</p></div></div>
+</div>
+<table class="ws-data" aria-label="Juniper House bid details in Canadian dollars before tax">
+<thead><tr><th scope="col">Bidder</th><th scope="col">Base quote</th><th scope="col">Extras</th><th scope="col">Full scope</th><th scope="col">First start</th><th scope="col">Schedule</th></tr></thead>
+<tbody>
+<tr data-cost="19700" data-start="2026-11-16"><td data-field="Bidder"><div><b class="">Alderpeak Roofing</b><small>Received Oct 16</small></div></td><td data-field="Base quote"><div>$18,400</div></td><td data-field="Extras"><div>$850 flashing<br>$450 disposal</div></td><td data-field="Full scope"><div><b class="">$19,700</b></div></td><td data-field="First start"><div>Nov 16</div></td><td data-field="Schedule"><div><b class="ws-result">On time</b><small>In review</small></div></td></tr>
+<tr data-cost="19150" data-start="2026-11-16"><td data-field="Bidder"><div><b class="">Greyfin Roofing</b><small>Received Oct 19</small></div></td><td data-field="Base quote"><div>$19,150</div></td><td data-field="Extras"><div>Included</div></td><td data-field="Full scope"><div><b class="">$19,150</b></div></td><td data-field="First start"><div>Nov 16</div></td><td data-field="Schedule"><div><b class="ws-result">Lowest on time</b><small>In review</small></div></td></tr>
+<tr data-cost="19100" data-start="2026-11-30"><td data-field="Bidder"><div><b class="">Windrow Roofing</b><small>Received Oct 19</small></div></td><td data-field="Base quote"><div>$18,750</div></td><td data-field="Extras"><div>$350 disposal</div></td><td data-field="Full scope"><div><b class="">$19,100</b></div></td><td data-field="First start"><div>Nov 30</div></td><td data-field="Schedule"><div><b class="ws-result">Late start</b><small>In review</small></div></td></tr>
+<tr data-cost="" data-start=""><td data-field="Bidder"><div><b class="">Bayleaf Roofing</b><small>Due Oct 21</small></div></td><td data-field="Base quote"><div>—</div></td><td data-field="Extras"><div>Awaiting price</div></td><td data-field="Full scope"><div><b class="">Pending</b></div></td><td data-field="First start"><div>—</div></td><td data-field="Schedule"><div><b class="ws-result">Pending</b><small>Pending</small></div></td></tr>
+</tbody></table>
+<p class="ws-help">No contract has been awarded. I’d follow up on Bayleaf’s quote, verify insurance and confirm the crew date before requesting approval.</p>
+</div>
+</dialog>
 </div>
 </section>
 <section class="section credentials-section" id="credentials">
@@ -1193,7 +1353,7 @@
     });
     siteNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && siteNav.classList.contains('open')) {
         closeMenu();
         menuButton.focus();
       }
@@ -1248,5 +1408,56 @@
     });
     updateOnScroll();
   </script>
+<script>
+(() => {
+  const section = document.getElementById('work-samples');
+  for (const open of section.querySelectorAll('.ws-open')) {
+    const box = document.getElementById(open.getAttribute('aria-controls'));
+    const close = box.querySelector('.ws-close');
+    const filters = [...box.querySelectorAll('.ws-options button')];
+    const rows = [...box.querySelectorAll('tbody tr')];
+    const count = box.querySelector('.ws-count');
+    const update = choice => {
+      for (const filter of filters) filter.setAttribute('aria-pressed', String(choice === filter));
+      if (choice.dataset.start) {
+        const target = choice.dataset.start;
+        let eligible = rows.filter(row => row.dataset.start && row.dataset.start <= target);
+        eligible.sort((a,b) => Number(a.dataset.cost) - Number(b.dataset.cost));
+        for (const row of rows) {
+          const best = row === eligible[0];
+          const available = eligible.includes(row);
+          row.dataset.best = String(best);
+          const status = row.querySelector('.ws-result');
+          status.textContent = !row.dataset.start ? 'Pending' : best ? 'Lowest on time' : available ? 'On time' : 'Late start';
+          status.className = 'ws-result ' + (!row.dataset.start ? '' : available ? 'ws-good' : 'ws-urgent');
+        }
+        count.textContent = eligible.length + ' on time · 1 pending';
+        for (const note of box.querySelectorAll('[data-scenario]')) note.hidden = note.dataset.scenario !== target;
+      } else {
+        let shown = 0;
+        for (const row of rows) {
+          row.hidden = !row.dataset.groups.split(' ').includes(choice.dataset.filter);
+          if (!row.hidden) shown++;
+        }
+        count.textContent = shown + ' of ' + rows.length + ' records';
+      }
+    };
+    for (const option of filters) option.addEventListener('click', () => update(option));
+    open.addEventListener('click', () => {
+      update(filters[0]);
+      box.showModal();
+      box.scrollTop = 0;
+      close.focus({preventScroll:true});
+    });
+    close.addEventListener('click', () => box.close());
+    box.addEventListener('close', () => open.focus({preventScroll:true}));
+    box.addEventListener('click', event => {
+      if (event.target !== box) return;
+      const rect = box.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) box.close();
+    });
+  }
+})();
+</script>
 </body>
 </html>
